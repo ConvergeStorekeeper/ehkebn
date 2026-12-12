@@ -1,0 +1,19 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# OSV-Scanner suppressions (VEX record). Consumed by OSV-Scanner and the
+# OpenSSF Scorecard Vulnerabilities check. Each entry is an advisory assessed as
+# not affecting wickra-screener; this mirrors the cargo-deny `ignore` list in
+# deny.toml at the OSV layer.
+#
+# Keep in lock-step with deny.toml's [advisories].ignore.
+#
+# Note on the difference between the two scanners: cargo-deny resolves the
+# feature graph and reports what a build actually links, while OSV-Scanner reads
+# `Cargo.lock`, which records the union of every optional dependency. An advisory
+# that cargo-deny is silent about and OSV-Scanner reports is usually that
+# difference, and it belongs here with the reasoning rather than being silenced
+# by loosening the scan.
+
+# GHSA-6w46-j5rx-g56g (pytest) was listed here for the pytest 8.4.2 pin in
+# .github/requirements/ci-dev-py39.txt. The 3.9 row has since run the suite
+# without pytest, so that lock carries none, and ci-dev-py3.txt is on 9.1.1,
+# outside the advisory; the entry was removed.
